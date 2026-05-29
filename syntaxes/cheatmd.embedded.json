@@ -1,0 +1,247 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "CheatMD embedded syntax",
+  "scopeName": "text.html.markdown.cheatmd.embedded",
+  "injectionSelector": "L:text.html.markdown",
+  "patterns": [
+    {
+      "include": "#cheat-comment"
+    },
+    {
+      "include": "#fenced-code-variables"
+    }
+  ],
+  "repository": {
+    "cheat-comment": {
+      "begin": "(<!--)\\s*(cheat)\\b",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.comment.html.markdown"
+        },
+        "2": {
+          "name": "keyword.control.cheatmd"
+        }
+      },
+      "end": "(-->)",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.comment.html.markdown"
+        }
+      },
+      "name": "comment.block.html.cheatmd",
+      "patterns": [
+        {
+          "include": "#dsl-line-continuation"
+        },
+        {
+          "include": "#dsl-comment"
+        },
+        {
+          "include": "#dsl-conditional"
+        },
+        {
+          "include": "#dsl-import-export"
+        },
+        {
+          "include": "#dsl-chain"
+        },
+        {
+          "include": "#dsl-var-shell"
+        },
+        {
+          "include": "#dsl-var-literal"
+        },
+        {
+          "include": "#dsl-var-prompt"
+        },
+        {
+          "include": "#selector-options"
+        }
+      ]
+    },
+    "fenced-code-variables": {
+      "match": "(\\$[a-zA-Z_][a-zA-Z0-9_]*|\\<[a-zA-Z_][a-zA-Z0-9_]*\\>)",
+      "name": "variable.other.cheatmd",
+      "injectionSelector": "L:markup.fenced_code.block"
+    },
+    "dsl-line-continuation": {
+      "match": "\\\\$",
+      "name": "constant.character.escape.cheatmd"
+    },
+    "dsl-comment": {
+      "match": "#.*$",
+      "name": "comment.line.number-sign.cheatmd"
+    },
+    "dsl-conditional": {
+      "patterns": [
+        {
+          "match": "^\\s*(if)\\s+(\\$[a-zA-Z_][a-zA-Z0-9_]*)\\s+(==|!=)\\s+(.*)$",
+          "captures": {
+            "1": {
+              "name": "keyword.control.conditional.cheatmd"
+            },
+            "2": {
+              "name": "variable.other.cheatmd"
+            },
+            "3": {
+              "name": "keyword.operator.comparison.cheatmd"
+            },
+            "4": {
+              "name": "string.unquoted.cheatmd",
+              "patterns": [
+                {
+                  "match": "\\$[a-zA-Z_][a-zA-Z0-9_]*",
+                  "name": "variable.other.cheatmd"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "match": "^\\s*(fi)\\b",
+          "captures": {
+            "1": {
+              "name": "keyword.control.conditional.cheatmd"
+            }
+          }
+        }
+      ]
+    },
+    "dsl-import-export": {
+      "match": "^\\s*(import|export)\\s+([a-zA-Z0-9_-]+)",
+      "captures": {
+        "1": {
+          "name": "keyword.control.import.cheatmd"
+        },
+        "2": {
+          "name": "entity.name.type.module.cheatmd"
+        }
+      }
+    },
+    "dsl-chain": {
+      "match": "^\\s*(chain)\\s+([a-zA-Z0-9_-]+)\\s+(\\d+)",
+      "captures": {
+        "1": {
+          "name": "keyword.control.chain.cheatmd"
+        },
+        "2": {
+          "name": "entity.name.type.chain.cheatmd"
+        },
+        "3": {
+          "name": "constant.numeric.cheatmd"
+        }
+      }
+    },
+    "dsl-var-shell": {
+      "begin": "^\\s*(var)\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*(=)",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.var.cheatmd"
+        },
+        "2": {
+          "name": "variable.other.cheatmd"
+        },
+        "3": {
+          "name": "keyword.operator.assignment.cheatmd"
+        }
+      },
+      "end": "(?=---)|$",
+      "patterns": [
+        {
+          "include": "source.shell"
+        }
+      ]
+    },
+    "dsl-var-literal": {
+      "begin": "^\\s*(var)\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*(:=)",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.var.cheatmd"
+        },
+        "2": {
+          "name": "variable.other.cheatmd"
+        },
+        "3": {
+          "name": "keyword.operator.assignment.cheatmd"
+        }
+      },
+      "end": "(?=---)|$",
+      "patterns": [
+        {
+          "match": "\\$[a-zA-Z_][a-zA-Z0-9_]*",
+          "name": "variable.other.cheatmd"
+        }
+      ]
+    },
+    "dsl-var-prompt": {
+      "match": "^\\s*(var)\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*(?!--)(?:$|(?=---))",
+      "captures": {
+        "1": {
+          "name": "keyword.control.var.cheatmd"
+        },
+        "2": {
+          "name": "variable.other.cheatmd"
+        }
+      }
+    },
+    "selector-options": {
+      "begin": "---",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.separator.cheatmd"
+        }
+      },
+      "end": "(?=-->)|$",
+      "patterns": [
+        {
+          "match": "(--header|--delimiter|--column|--select-column|--map|--multi)\\b",
+          "name": "variable.parameter.cheatmd"
+        },
+        {
+          "begin": "\"",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.begin.cheatmd"
+            }
+          },
+          "end": "\"",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.cheatmd"
+            }
+          },
+          "name": "string.quoted.double.cheatmd",
+          "patterns": [
+            {
+              "include": "source.shell"
+            }
+          ]
+        },
+        {
+          "begin": "'",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.begin.cheatmd"
+            }
+          },
+          "end": "'",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.cheatmd"
+            }
+          },
+          "name": "string.quoted.single.cheatmd",
+          "patterns": [
+            {
+              "include": "source.shell"
+            }
+          ]
+        },
+        {
+          "match": "\\d+",
+          "name": "constant.numeric.cheatmd"
+        }
+      ]
+    }
+  }
+}

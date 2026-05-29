@@ -1,0 +1,78 @@
+{
+  "name": "cheatmd",
+  "displayName": "CheatMD",
+  "description": "Syntax highlighting, linting, completion, and CodeLens execution for CheatMD Markdown files.",
+  "version": "0.1.0",
+  "publisher": "Gubarz",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cheatmd-dev/cheatmd-vscode.git"
+  },
+  "homepage": "https://cheatmd.dev",
+  "bugs": {
+    "url": "https://github.com/cheatmd-dev/cheatmd-vscode/issues"
+  },
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters",
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguage:markdown"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "cheatmd.runCheat",
+        "title": "Run with CheatMD"
+      }
+    ],
+    "grammars": [
+      {
+        "injectTo": [
+          "text.html.markdown"
+        ],
+        "scopeName": "text.html.markdown.cheatmd.embedded",
+        "path": "./syntaxes/cheatmd.embedded.json"
+      }
+    ],
+    "configuration": {
+      "title": "CheatMD",
+      "properties": {
+        "cheatmd.linter.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable or disable real-time linting for CheatMD files."
+        },
+        "cheatmd.linter.executablePath": {
+          "type": "string",
+          "default": "cheatmd",
+          "description": "Path to the cheatmd executable. Defaults to 'cheatmd' in your system PATH."
+        },
+        "cheatmd.linter.strict": {
+          "type": "boolean",
+          "default": false,
+          "description": "Treat lint warnings as errors."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "vscode:prepublish": "node esbuild.js --minify",
+    "package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.41",
+    "@types/vscode": "^1.75.0",
+    "@vscode/vsce": "^3.9.1",
+    "esbuild": "^0.28.0",
+    "typescript": "^5.0.0"
+  }
+}
