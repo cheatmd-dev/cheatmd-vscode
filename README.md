@@ -1,6 +1,6 @@
 # CheatMD for VS Code
 
-A lightweight VS Code extension providing editor support for **[CheatMD](https://github.com/gubarz/cheatmd)** cheatsheets. Write executable Markdown documents with completion, linting, and syntax highlighting.
+A lightweight VS Code extension providing editor support for **[CheatMD](https://github.com/cheatmd-dev/cheatmd)** cheatsheets. Write executable Markdown documents with completion, linting, and syntax highlighting.
 
 ## Features
 
@@ -31,7 +31,7 @@ A lightweight VS Code extension providing editor support for **[CheatMD](https:/
 CheatMD for VS Code requires the `cheatmd` command-line tool for linting and CodeLens execution.
 
 - Website: https://cheatmd.dev
-- GitHub: https://github.com/gubarz/cheatmd
+- GitHub: https://github.com/cheatmd-dev/cheatmd
 
 After installing, make sure `cheatmd` is available in your system path. You can also set an absolute path in the extension settings.
 

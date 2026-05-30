@@ -3,7 +3,7 @@
   "displayName": "CheatMD",
   "description": "Syntax highlighting, linting, completion, and CodeLens execution for CheatMD Markdown files.",
   "version": "0.1.0",
-  "publisher": "Gubarz",
+  "publisher": "cheatmd-dev",
   "repository": {
     "type": "git",
     "url": "https://github.com/cheatmd-dev/cheatmd-vscode.git"
